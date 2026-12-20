@@ -117,6 +117,16 @@ h1 { font-size: var(--text-display); line-height: 0.96; }
 .k2 { background: var(--color-paper-3); }
 .k3 { --color-focus: var(--color-sun); background: var(--color-accent); color: var(--color-accent-ink); }
 
+.jobs { background: var(--color-paper); }
+.jobs__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.jobs__head h2 { max-width: 16ch; }
+.jobs__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.job { border-top: 6px solid var(--color-ink); padding-top: var(--space-lg); }
+.job:nth-child(2) { border-color: var(--color-accent); } .job:nth-child(3) { border-color: var(--color-sun); } .job:nth-child(4) { border-color: var(--color-tile); }
+.job > p { margin-block: var(--space-xs) var(--space-md); color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.35; }
+.job ul { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.job li { padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); line-height: 1.35; }
+.jobs__no { margin-top: var(--space-xl); color: var(--color-muted); }
 .how .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
 .how { padding-block: var(--space-3xl); background: var(--color-paper-2); }
 .kinds { padding-bottom: var(--space-3xl); }
@@ -166,8 +176,10 @@ h1 { font-size: var(--text-display); line-height: 0.96; }
   .window .container, .how .container, .ask .container, .rooms__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .kind { grid-template-columns: minmax(0, 1fr); align-content: end; gap: var(--space-sm); padding: var(--space-lg); }
   .kind a { justify-self: start; }
+  .jobs__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
 }
 @media (max-width: 40rem) {
+  .jobs__row { grid-template-columns: minmax(0, 1fr); }
   .deals__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } .deal__big { padding-block: var(--space-lg); }
   .nav { min-height: 72px; gap: var(--space-sm); }
   .brand { font-size: var(--text-md); gap: var(--space-xs); } .brand svg { height: 40px; }
