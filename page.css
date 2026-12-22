@@ -1,8 +1,8 @@
 /* Hallmark · shape: ZIP check over a house you clean · genre: playful · theme: custom (real brand) · job: hire · idea: "Clean all four rooms and the house earns the ribbon" · vibe: "bright, direct, proud, a little fun"
  * paper: #fcfdff · accent: #1b55f5 · display: Figtree · body: Figtree · hero: giant first-prize ribbon hanging over the seam on brand yellow · nav: logo, three links, the phone number · footer: the phone number set huge · imagery: none, the brand's own mark · signature: the cutaway house, dusty until you tap it
  * axes: light/geometric-sans/chromatic-blue · posture: full-palette, from the logo's own colours · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: R, the house and the window both invite a touch */
-/* Hallmark · waive 80 · a cutaway house and a window the visitor cleans, in the logo's flat shapes · the house shows the tasks and the window shows an extra this page sells */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: R, the house invites a touch */
+/* Hallmark · waive 80 · a cutaway house the visitor cleans, in the logo's flat shapes · the house shows the tasks */
 /* Hallmark · waive 72 · the accordion answer has 24px of its own bottom padding · closed answers measure outside the box */
 /* Hallmark · waive 39b · the tall controls are the four rooms of the house itself · a room has to fill its room */
 @import url("./tokens.css");
@@ -102,11 +102,6 @@ h1 { font-size: var(--text-display); line-height: 0.96; }
 .is-live .prize__in { opacity: 0; transform: rotate(-60deg) scale(0.3); transition: transform 900ms var(--ease-out), opacity var(--dur-short) linear; }
 .is-won .prize__in { opacity: 1; transform: none; }
 
-.window { --color-focus: var(--color-sun); background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-3xl); }
-.window .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--space-2xl); }
-.window p { margin-top: var(--space-md); font-size: var(--text-lead); color: var(--color-night-ink); }
-#glass { width: 128%; margin: -10% -14%; --hairline-plate: var(--color-ink); --hairline-hi: var(--color-sun); --hairline-edge: var(--color-paper-3); --hairline-mid: var(--color-night-line); --hairline-lo: var(--color-night-low); --hairline-stroke: 1.6; cursor: none; }
-
 .kinds h2 { margin-bottom: var(--space-xl); }
 .kind { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 15rem; align-items: center; gap: var(--space-lg); min-height: 168px; padding: var(--space-lg) var(--space-xl); color: var(--color-ink); }
 .kind h3 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: var(--tracking-display); }
@@ -116,6 +111,7 @@ h1 { font-size: var(--text-display); line-height: 0.96; }
 .k1 { background: var(--color-paper-2); }
 .k2 { background: var(--color-paper-3); }
 .k3 { --color-focus: var(--color-sun); background: var(--color-accent); color: var(--color-accent-ink); }
+.k4 { --color-focus: var(--color-ink); background: var(--color-sun); }
 
 .jobs { background: var(--color-paper); }
 .jobs__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-xl); }
@@ -162,18 +158,16 @@ h1 { font-size: var(--text-display); line-height: 0.96; }
 @media (max-width: 60rem) {
   section { padding-block: var(--space-2xl); }
   .nav a.l:not(.brand) { display: none; }
-  #glass { width: 100%; margin: 0; }
   .hero__in { display: flow-root; min-height: 0; padding-block: var(--space-md) 0; }
   .hero__text { width: auto; gap: var(--space-md); }
   .ribbon { position: relative; inset: auto; height: auto; width: min(62vw, 300px); margin: var(--space-lg) auto -72px; }
   .deals { padding-block: 112px var(--space-xl); }
   .rooms h2 { margin-bottom: 0; } .rooms__in { gap: var(--space-lg); }
   .rooms__side { display: contents; } .stage { order: 1; } .panel { order: 2; min-height: 148px; } .score { order: 3; margin: 0; }
-  .window .container > #glass { max-width: 360px; margin-inline: auto; }
   .how { padding-block: var(--space-2xl) var(--space-3xl); } .ask { padding-block: var(--space-2xl); }
   .bar:not([hidden]) { display: flex; }
   .foot { padding-bottom: 112px; }
-  .window .container, .how .container, .ask .container, .rooms__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .how .container, .ask .container, .rooms__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .kind { grid-template-columns: minmax(0, 1fr); align-content: end; gap: var(--space-sm); padding: var(--space-lg); }
   .kind a { justify-self: start; }
   .jobs__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
