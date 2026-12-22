@@ -28,6 +28,8 @@ section { padding-block: var(--space-3xl); }
 .nav a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nav a:not(.brand):hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
+.lang { text-decoration: underline !important; text-underline-offset: 0.25em; }
+
 .hero { position: relative; padding: 0; z-index: var(--z-raised); }
 .hero__in { position: relative; display: flex; align-items: center; min-height: min(calc(100svh - 88px), 720px); padding-bottom: var(--space-2xl); }
 .hero__text { position: relative; width: 56%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); z-index: var(--z-base); }

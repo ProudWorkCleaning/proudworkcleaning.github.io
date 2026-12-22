@@ -405,12 +405,12 @@ window.SITE = {
     "Yountville": "94599"
   },
   // Limited-time deal: the last day to book it
-  dealEnds: '2027-01-31', dealText: 'January 31',
+  dealEnds: '2027-01-31', dealText: document.documentElement.lang === "es" ? '31 de enero' : 'January 31',
   dealOn() { return new Date() <= new Date(this.dealEnds + "T23:59:59"); },
   // The next open Saturdays and Sundays, at least 2 days away.
   days(n) {
-    const d = new Date(), out = []; d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 2);
-    while (out.length < n) { if (d.getDay() % 6 === 0) { const k = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); if (!this.closed.includes(k)) out.push({ key: k, label: d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }), short: d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) }); } d.setDate(d.getDate() + 1); }
+    const d = new Date(), out = [], L = document.documentElement.lang === "es" ? "es-US" : "en-US"; d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 2);
+    while (out.length < n) { if (d.getDay() % 6 === 0) { const k = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); if (!this.closed.includes(k)) out.push({ key: k, label: d.toLocaleDateString(L, { weekday: "long", month: "long", day: "numeric" }), short: d.toLocaleDateString(L, { weekday: "short", month: "short", day: "numeric" }) }); } d.setDate(d.getDate() + 1); }
     return out;
   },
   check(zip) { if (zip.length === 5) for (const list of ["yes", "far"]) for (const town in this[list]) if (this[list][town].includes(zip)) return { town, yes: list === "yes" }; return null; },
